@@ -1,0 +1,89 @@
+@model IEnumerable<EMS.Models.Payroll>
+@{
+    ViewBag.Title = "Manage Payroll";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <h3><i class="bi bi-cash-stack"></i> Manage Payroll</h3>
+    </div>
+    <div class="col-md-6 text-end">
+        @if (Session["ExecutiveType"] != null && Session["ExecutiveType"].ToString() == "CHRO")
+        {
+            <a href="@Url.Action("Create")" class="btn btn-primary"><i class="bi bi-plus"></i> Add Payroll Record</a>
+        }
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">Payroll Code</th>
+                        <th>Employee</th>
+                        <th>Month/Year</th>
+                        <th>Net Salary</th>
+                        <th>Status</th>
+                        <th class="text-end pe-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if(Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-bold">@item.PayrollCode</td>
+                                <td>@item.EmployeeName <span class="badge bg-secondary ms-1">@item.EmployeeCode</span></td>
+                                <td>@item.SalaryMonth @item.SalaryYear</td>
+                                <td class="fw-semibold">@item.NetSalary.ToString("C")</td>
+                                <td>
+                                    @if (item.PaymentStatus == "Paid")
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-3">
+                                    @if (Session["ExecutiveType"] != null && Session["ExecutiveType"].ToString() == "CFO")
+                                    {
+                                        if (item.PaymentStatus != "Paid")
+                                        {
+                                            <a href="@Url.Action("MarkPaid", new { id = item.PayrollId })" class="btn btn-sm btn-success text-white" title="Mark as Paid" onclick="return confirm('Are you sure you want to mark this salary as Paid?');"><i class="bi bi-check-lg"></i></a>
+                                        }
+                                    }
+                                    <a href="@Url.Action("Details", new { id = item.PayrollId })" class="btn btn-sm btn-info text-white" title="Details"><i class="bi bi-eye"></i></a>
+                                    
+                                    @if (Session["ExecutiveType"] != null && Session["ExecutiveType"].ToString() == "CHRO")
+                                    {
+                                        <a href="@Url.Action("Edit", new { id = item.PayrollId })" class="btn btn-sm btn-warning text-dark" title="Edit"><i class="bi bi-pencil"></i></a>
+                                        <a href="@Url.Action("Delete", new { id = item.PayrollId })" class="btn btn-sm btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this payroll record?');"><i class="bi bi-trash"></i></a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-4">No payroll records found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

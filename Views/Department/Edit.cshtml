@@ -1,0 +1,53 @@
+﻿@model EMS.Models.Department
+
+@{
+    ViewBag.Title = "Edit Department";
+}
+
+<h2>Edit Department</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.DepartmentId)
+
+    @Html.HiddenFor(m => m.CompanyId)
+
+    @Html.HiddenFor(m => m.DepartmentCode)
+
+    @Html.HiddenFor(m => m.CreatedDate)
+
+    <div class="form-group">
+        <label>Department Name</label>
+        @Html.TextBoxFor(m => m.DepartmentName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DepartmentName, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Description</label>
+        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "3" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Status</label>
+        @Html.CheckBoxFor(m => m.Status)
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Update Department
+    </button>
+
+    @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })
+}

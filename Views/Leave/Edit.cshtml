@@ -1,0 +1,73 @@
+@model EMS.Models.Leave
+
+@{
+    ViewBag.Title = "Edit Leave";
+}
+
+<h2>Edit Leave Request</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.LeaveId)
+    @Html.HiddenFor(m => m.Status)
+    @Html.HiddenFor(m => m.CreatedDate)
+    @Html.HiddenFor(m => m.ApprovedBy)
+    @Html.HiddenFor(m => m.ApprovedDate)
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        <label>Employee</label>
+        @Html.DropDownListFor(m => m.EmployeeId, new SelectList(ViewBag.EmployeeList, "EmployeeId", "FirstName", Model.EmployeeId), "Select Employee", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.EmployeeId, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Leave Type</label>
+        @Html.DropDownListFor(m => m.LeaveType, new SelectList(new[] { "Sick Leave", "Casual Leave", "Earned Leave", "Maternity Leave", "Other" }, Model.LeaveType), "Select Leave Type", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.LeaveType, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>From Date</label>
+        @Html.TextBoxFor(m => m.FromDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.FromDate, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>To Date</label>
+        @Html.TextBoxFor(m => m.ToDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.ToDate, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Reason</label>
+        @Html.TextAreaFor(m => m.Reason, new { @class = "form-control", rows = "3" })
+        @Html.ValidationMessageFor(m => m.Reason, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Update Leave
+    </button>
+}
+
+<br />
+
+@Html.ActionLink("Back to List", "Index")

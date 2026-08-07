@@ -1,0 +1,62 @@
+@model EMS.Models.Leave
+
+@{
+    ViewBag.Title = "Leave Details";
+}
+
+<h2>Leave Details</h2>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Employee ID</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.EmployeeId)</dd>
+
+        <dt class="col-sm-3">Leave Type</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.LeaveType)</dd>
+
+        <dt class="col-sm-3">From Date</dt>
+        <dd class="col-sm-9">@Model.FromDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">To Date</dt>
+        <dd class="col-sm-9">@Model.ToDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Total Days</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.TotalDays)</dd>
+
+        <dt class="col-sm-3">Reason</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reason)</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            @if (Model.Status == "Approved")
+            {
+                <span class="badge" style="background-color: #198754;">Approved</span>
+            }
+            else if (Model.Status == "Rejected")
+            {
+                <span class="badge" style="background-color: #dc3545;">Rejected</span>
+            }
+            else
+            {
+                <span class="badge" style="background-color: #ffc107; color: #000;">Pending</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3">Approved By (Executive ID)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ApprovedBy)</dd>
+
+        <dt class="col-sm-3">Approved Date</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ApprovedDate)</dd>
+        
+        <dt class="col-sm-3">Created Date</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedDate)</dd>
+        
+        <dt class="col-sm-3">Modified Date</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ModifiedDate)</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.LeaveId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

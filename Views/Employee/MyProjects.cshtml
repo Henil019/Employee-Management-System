@@ -1,0 +1,71 @@
+@model IEnumerable<EMS.Models.ProjectAssignment>
+
+@{
+    ViewBag.Title = "My Projects";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 class="fw-bold"><i class="bi bi-kanban text-primary"></i> My Projects</h3>
+        <p class="text-muted">Projects you are currently assigned to</p>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var assignment in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100 border-0 border-top border-primary border-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold mb-0">@assignment.ProjectName</h5>
+                            @if (assignment.ProjectStatus == "Active")
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else if (assignment.ProjectStatus == "Completed")
+                            {
+                                <span class="badge bg-primary">Completed</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">@assignment.ProjectStatus</span>
+                            }
+                        </div>
+                        
+                        <h6 class="text-primary mb-3"><i class="bi bi-person-badge"></i> Role: @assignment.Role</h6>
+                        
+                        <p class="card-text text-muted small mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            @(string.IsNullOrEmpty(assignment.ProjectDescription) ? "No description provided." : assignment.ProjectDescription)
+                        </p>
+
+                        <div class="row text-muted small mt-auto">
+                            <div class="col-6">
+                                <strong><i class="bi bi-calendar-check"></i> Assigned:</strong><br />
+                                @assignment.AssignedDate.ToString("dd MMM yyyy")
+                            </div>
+                            <div class="col-6">
+                                <strong><i class="bi bi-calendar-event"></i> Timeline:</strong><br />
+                                @(assignment.ProjectStartDate?.ToString("dd MMM") ?? "N/A") - @(assignment.ProjectEndDate?.ToString("dd MMM yyyy") ?? "N/A")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info d-flex align-items-center" role="alert">
+                <i class="bi bi-info-circle-fill me-2 fs-4"></i>
+                <div>
+                    You are not currently assigned to any active projects. If you believe this is a mistake, please contact your manager or the CTO.
+                </div>
+            </div>
+        </div>
+    }
+</div>

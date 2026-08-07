@@ -1,0 +1,46 @@
+﻿@model EMS.Models.Department
+
+@{
+    ViewBag.Title = "Department Details";
+}
+
+<h2>Department Details</h2>
+
+<hr />
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Department Code</th>
+        <td>@Model.DepartmentCode</td>
+    </tr>
+
+    <tr>
+        <th>Department Name</th>
+        <td>@Model.DepartmentName</td>
+    </tr>
+
+    <tr>
+        <th>Description</th>
+        <td>@Model.Description</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>
+            @(Model.Status ? "Active" : "Inactive")
+        </td>
+    </tr>
+
+    <tr>
+        <th>Created Date</th>
+        <td>@Model.CreatedDate.ToString("dd-MM-yyyy")</td>
+    </tr>
+
+</table>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.DepartmentId }, new { @class = "btn btn-warning" })
+
+    @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })
+</p>

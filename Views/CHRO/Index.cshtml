@@ -1,0 +1,47 @@
+﻿@model EMS.Models.Dashboard
+@{
+    ViewBag.Title = "CHRO Dashboard";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<h2 class="mb-4">CHRO Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h5>Total Employees</h5>
+                <h2>@Model.TotalEmployees</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h5>Present Today</h5>
+                <h2>105</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h5>Pending Leave</h5>
+                <h2>8</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h5>Departments</h5>
+                <h2>@Model.TotalDepartments</h2>
+            </div>
+        </div>
+    </div>
+
+</div>

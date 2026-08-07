@@ -1,0 +1,94 @@
+﻿@model EMS.Models.Executive
+
+@{
+    ViewBag.Title = "Add Executive";
+}
+
+<h2>Add Executive</h2>
+<hr />
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        <label>Department</label>
+        @Html.DropDownListFor(m => m.DepartmentId,
+            new SelectList(ViewBag.Departments, "DepartmentId", "DepartmentName"),
+            "-- Select Department --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DepartmentId)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Full Name</label>
+        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FullName)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Mobile Number</label>
+        @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.MobileNo)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Username</label>
+        @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Username)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Password</label>
+        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Password)
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Executive Type</label>
+        @Html.DropDownListFor(m => m.ExecutiveType,
+        new List<SelectListItem>
+        {
+            new SelectListItem{Text="CTO",Value="CTO"},
+            new SelectListItem{Text="CFO",Value="CFO"},
+            new SelectListItem{Text="CHRO",Value="CHRO"},
+            new SelectListItem{Text="COO",Value="COO"},
+            new SelectListItem{Text="CMO",Value="CMO"}
+        },
+        "-- Select Executive Type --",
+        new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Save Executive
+    </button>
+
+    @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })
+}

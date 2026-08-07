@@ -1,0 +1,56 @@
+@model EMS.Models.Project
+@{
+    ViewBag.Title = "Add Project";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Add New Project</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Project Name <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.ProjectName, new { @class = "form-control", required = "required" })
+                        @Html.ValidationMessageFor(m => m.ProjectName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Start Date <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">End Date <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        @Html.DropDownListFor(m => m.Status, new SelectList(new[] { "Active", "On Hold", "Completed" }), new { @class = "form-select" })
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Description</label>
+                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "4" })
+                    </div>
+
+                    <div class="text-end">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save"></i> Save Project</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

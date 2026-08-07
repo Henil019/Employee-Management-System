@@ -1,0 +1,68 @@
+@model EMS.Models.Company
+
+@{
+    ViewBag.Title = "Company Profile Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="corporate-card">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                <h2 class="mb-0 border-bottom-0 pb-0">Company Profile Details</h2>
+                <span class="badge @(Model.Status ? "bg-success" : "bg-danger")" style="font-size: 0.9rem; padding: 8px 15px; border-radius: 0;">
+                    @(Model.Status ? "ACTIVE" : "INACTIVE")
+                </span>
+            </div>
+
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Company Name</th>
+                        <td>@Model.CompanyName</td>
+                    </tr>
+                    <tr>
+                        <th>Company Code</th>
+                        <td>@Model.CompanyCode</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@Model.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>@Model.Phone</td>
+                    </tr>
+                    <tr>
+                        <th>Website</th>
+                        <td>@Model.Website</td>
+                    </tr>
+                    <tr>
+                        <th>GST Number</th>
+                        <td>@Model.GSTNumber</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td>@Model.Address</td>
+                    </tr>
+                    <tr>
+                        <th>Location</th>
+                        <td>@Model.City, @Model.State, @Model.Country - @Model.Pincode</td>
+                    </tr>
+                    <tr>
+                        <th>Created Date</th>
+                        <td>@Model.CreatedDate</td>
+                    </tr>
+                    <tr>
+                        <th>Modified Date</th>
+                        <td>@Model.ModifiedDate</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-4 pt-3 border-top">
+                @Html.ActionLink("Edit Profile", "Edit", "Company", null, new { @class = "btn btn-primary px-4" })
+                @Html.ActionLink("Back to Dashboard", "Index", "Home", null, new { @class = "btn btn-secondary px-4 ms-2" })
+            </div>
+        </div>
+    </div>
+</div>

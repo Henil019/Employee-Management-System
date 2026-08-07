@@ -1,0 +1,93 @@
+@model EMS.Models.Payroll
+@{
+    ViewBag.Title = "Edit Payroll Record";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mt-3 border-0">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">Edit Payroll Record</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    @Html.HiddenFor(m => m.PayrollId)
+                    @Html.HiddenFor(m => m.PayrollCode)
+                    @Html.HiddenFor(m => m.CompanyId)
+                    @Html.HiddenFor(m => m.EmployeeId)
+                    @Html.HiddenFor(m => m.PaymentStatus)
+                    @Html.HiddenFor(m => m.PaymentDate)
+                    @Html.HiddenFor(m => m.CreatedDate)
+                    @Html.HiddenFor(m => m.NetSalary)
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Payroll Code</label>
+                            <input type="text" class="form-control" value="@Model.PayrollCode" disabled />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Employee</label>
+                            <input type="text" class="form-control" value="@Model.EmployeeName (@Model.EmployeeCode)" disabled />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Salary Month <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(m => m.SalaryMonth, new SelectList(new[] { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" }, Model.SalaryMonth), "--- Select Month ---", new { @class = "form-select", required="required" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Salary Year <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.SalaryYear, new { @class = "form-control", type = "number", required = "required", min="2000", max="2100" })
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <h5 class="text-primary mb-3">Salary Breakdown</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Basic Salary <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                @Html.TextBoxFor(m => m.BasicSalary, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Bonus</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                @Html.TextBoxFor(m => m.Bonus, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-danger">Deductions</label>
+                            <div class="input-group">
+                                <span class="input-group-text text-danger">-$</span>
+                                @Html.TextBoxFor(m => m.Deduction, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info py-2">
+                        <strong>Current Net Salary: </strong> @Model.NetSalary.ToString("C")
+                        <br />
+                        <small class="text-muted">(Will be recalculated upon saving)</small>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-warning px-4"><i class="bi bi-save"></i> Update Payroll</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

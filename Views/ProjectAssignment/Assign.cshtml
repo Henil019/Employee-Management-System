@@ -1,0 +1,48 @@
+@model EMS.Models.ProjectAssignment
+@{
+    ViewBag.Title = "Assign Employee";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-3 border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Assign Employee to Project</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select Project <span class="text-danger">*</span></label>
+                        @Html.DropDownListFor(m => m.ProjectId, new SelectList(ViewBag.ProjectList, "ProjectId", "ProjectName"), "--- Select Project ---", new { @class = "form-select", required = "required" })
+                        @Html.ValidationMessageFor(m => m.ProjectId, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select IT Employee <span class="text-danger">*</span></label>
+                        @Html.DropDownListFor(m => m.EmployeeId, new SelectList(ViewBag.EmployeeList, "EmployeeId", "FirstName"), "--- Select Employee ---", new { @class = "form-select", required = "required" })
+                        @Html.ValidationMessageFor(m => m.EmployeeId, "", new { @class = "text-danger" })
+                        <div class="form-text text-muted">Only employees in IT/Technology departments are shown.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Role in Project <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.Role, new { @class = "form-control", placeholder = "e.g. Frontend Developer, QA Engineer", required = "required" })
+                        @Html.ValidationMessageFor(m => m.Role, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="text-end">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-person-plus"></i> Assign</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+@model EMS.Models.Leave
+
+@{
+    ViewBag.Title = "Apply Leave";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Apply for Leave</h4>
+            </div>
+            <div class="card-body p-4">
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Leave Type <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(m => m.LeaveType, new SelectList(new[] { "Sick Leave", "Casual Leave", "Earned Leave", "Unpaid Leave" }), "Select Leave Type", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.LeaveType, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">From Date <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.FromDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.FromDate, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">To Date <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.ToDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.ToDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Reason <span class="text-danger">*</span></label>
+                            @Html.TextAreaFor(m => m.Reason, new { @class = "form-control", rows = "4", placeholder = "Please provide a reason for your leave..." })
+                            @Html.ValidationMessageFor(m => m.Reason, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="@Url.Action("Dashboard")" class="btn btn-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send"></i> Submit Request</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

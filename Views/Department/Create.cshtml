@@ -1,0 +1,52 @@
+﻿@model EMS.Models.Department
+
+@{
+    ViewBag.Title = "Create Department";
+}
+
+<h2>Create Department</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        <label>Department Name</label>
+
+        @Html.TextBoxFor(m => m.DepartmentName,
+            new { @class = "form-control" })
+
+        @Html.ValidationMessageFor(m => m.DepartmentName, "",
+            new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Description</label>
+
+        @Html.TextAreaFor(m => m.Description,
+            new
+            {
+                @class = "form-control",
+                rows = "3"
+            })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Save Department
+    </button>
+}
+
+<br />
+
+@Html.ActionLink("Back to List", "Index")

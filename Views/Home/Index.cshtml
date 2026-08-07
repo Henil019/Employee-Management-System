@@ -1,0 +1,128 @@
+@model EMS.Models.User
+
+@{
+    ViewBag.Title = "Enterprise Management Portal";
+}
+
+<div class="row align-items-center" style="min-height: 65vh; margin-top: 40px; margin-bottom: 40px;">
+    <!-- Left Text Content -->
+    <div class="col-lg-6 pe-lg-5 mb-5 mb-lg-0">
+        <h1 class="display-4 fw-bold" style="color: #111; letter-spacing: -1.5px; line-height: 1.15;">
+            Strategic<br/>Workforce<br/>Intelligence.
+        </h1>
+        <p class="lead mt-4 text-muted" style="font-size: 1.15rem; line-height: 1.8;">
+            A centralized, high-performance platform designed exclusively for executive leadership to oversee enterprise operations, departmental frameworks, and human capital with unparalleled clarity.
+        </p>
+        
+        <div class="mt-5">
+            @if (Session["UserId"] != null)
+            {
+                <h4 class="mb-4" style="color: #b39b5e; font-family: 'Inter', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">
+                    Welcome back, @Session["FullName"]
+                </h4>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <a href="@Url.Action("Details", "Company")" class="text-decoration-none h-100 d-block" style="border: 1px solid #ccc; padding: 15px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='#111'; this.style.backgroundColor='#fafafa';" onmouseout="this.style.borderColor='#ccc'; this.style.backgroundColor='transparent';">
+                            <strong style="display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #111;">Corporate Profile</strong>
+                            <span class="text-muted" style="font-size: 0.8rem;">Manage company identity</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-6">
+                        <a href="@Url.Action("Index", "Department")" class="text-decoration-none h-100 d-block" style="border: 1px solid #ccc; padding: 15px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='#111'; this.style.backgroundColor='#fafafa';" onmouseout="this.style.borderColor='#ccc'; this.style.backgroundColor='transparent';">
+                            <strong style="display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #111;">Departments</strong>
+                            <span class="text-muted" style="font-size: 0.8rem;">Structure organization</span>
+                        </a>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <a href="@Url.Action("Index", "Executive")" class="text-decoration-none d-block" style="border: 1px solid #b39b5e; background-color: #111; padding: 20px; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#222';" onmouseout="this.style.backgroundColor='#111';">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong style="display: block; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff;">Executive Suite (CFO, CTO, COO)</strong>
+                                    <span style="font-size: 0.85rem; color: #ccc;">Appoint and manage top-level leadership</span>
+                                </div>
+                                <span style="font-size: 1.5rem; color: #b39b5e;">&rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-primary px-5 py-3" style="font-size: 0.95rem;">
+                        Executive Login
+                    </a>
+                    <a href="@Url.Action("Register", "Account")" class="btn btn-secondary px-5 py-3" style="font-size: 0.95rem;">
+                        Establish Organization
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Right Image Slider -->
+    <div class="col-lg-6 d-none d-lg-block">
+        <div class="position-relative" style="box-shadow: 0 20px 40px rgba(0,0,0,0.08);">
+            <div id="landingCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+                <div class="carousel-inner" style="height: 600px;">
+                    <div class="carousel-item active" style="height: 100%;">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
+                             alt="Corporate Building" 
+                             style="object-fit: cover; height: 100%; width: 100%; filter: brightness(0.85);">
+                        <div class="carousel-caption d-none d-md-block" style="text-align: left; left: 8%; right: 8%; bottom: 10%;">
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Global Scale</h3>
+                            <p style="font-size: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Manage subsidiaries and international departments.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="height: 100%;">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" 
+                             alt="Executive Boardroom" 
+                             style="object-fit: cover; height: 100%; width: 100%; filter: brightness(0.85);">
+                        <div class="carousel-caption d-none d-md-block" style="text-align: left; left: 8%; right: 8%; bottom: 10%;">
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Strategic Control</h3>
+                            <p style="font-size: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Gain unprecedented visibility into your organization.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="height: 100%;">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=1932&auto=format&fit=crop" 
+                             alt="Corporate Team" 
+                             style="object-fit: cover; height: 100%; width: 100%; filter: brightness(0.85);">
+                        <div class="carousel-caption d-none d-md-block" style="text-align: left; left: 8%; right: 8%; bottom: 10%;">
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Human Capital</h3>
+                            <p style="font-size: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Empower your workforce with structured management.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Optional Controls (hidden for a cleaner look, relies on auto-slide) -->
+            </div>
+            
+            <!-- Decorative Gold Accent -->
+            <div style="position: absolute; top: -15px; right: -15px; width: 100px; height: 100px; border-top: 4px solid #b39b5e; border-right: 4px solid #b39b5e; z-index: -1;"></div>
+            <div style="position: absolute; bottom: -15px; left: -15px; width: 100px; height: 100px; border-bottom: 4px solid #b39b5e; border-left: 4px solid #b39b5e; z-index: -1;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Three Pillar Value Proposition Section -->
+<div class="row mt-5 pt-5 pb-5 border-top">
+    <div class="col-md-4 pe-lg-4 mb-4 mb-md-0">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; color: #111;">Strategic Oversight</h4>
+        <p class="text-muted" style="font-size: 0.95rem; line-height: 1.7;">Maintain a high-level view of your organizational structure, ensuring alignment with your core strategic imperatives.</p>
+    </div>
+    <div class="col-md-4 px-lg-4 border-md-start border-md-end mb-4 mb-md-0">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; color: #111;">Human Capital</h4>
+        <p class="text-muted" style="font-size: 0.95rem; line-height: 1.7;">Streamline executive and employee management through a secure, strictly permission-driven architecture.</p>
+    </div>
+    <div class="col-md-4 ps-lg-4">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; color: #111;">Operational Efficacy</h4>
+        <p class="text-muted" style="font-size: 0.95rem; line-height: 1.7;">Drive efficiency across all departments with standardized data management and robust reporting capabilities.</p>
+    </div>
+</div>
+
+<style>
+    /* Add some specific responsive borders for the middle column */
+    @@media (min-width: 768px) {
+        .border-md-start { border-left: 1px solid #dee2e6 !important; }
+        .border-md-end { border-right: 1px solid #dee2e6 !important; }
+    }
+</style>

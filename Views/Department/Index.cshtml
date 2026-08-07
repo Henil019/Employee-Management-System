@@ -1,0 +1,82 @@
+@model IEnumerable<EMS.Models.Department>
+
+@{
+    ViewBag.Title = "Departments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 2px solid #eaeaea;">
+    <div>
+        <h2 class="mb-1" style="font-family: 'Playfair Display', serif; font-weight: 700; color: #111; font-size: 2.2rem;">Departments</h2>
+        <p class="text-muted mb-0" style="font-size: 0.9rem;">Manage organizational structure and divisions.</p>
+    </div>
+    <div>
+        @Html.ActionLink("+ Add Department", "Create", null, new { @class = "btn btn-dark rounded-0 px-4 py-2", style = "font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500;" })
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success rounded-0 mb-4" style="border-left: 4px solid #198754; font-size: 0.9rem;">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="table-responsive" style="background-color: #fff; border: 1px solid #eaeaea;">
+    <table class="table mb-0" style="font-size: 0.95rem;">
+        <thead style="background-color: #f8f9fa;">
+            <tr>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">#</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Code</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Department Name</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Description</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Status</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Created Date</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;">Modified Date</th>
+                <th style="font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; padding: 15px;" class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                int sr = 1;
+                foreach (var item in Model)
+                {
+                    <tr style="border-bottom: 1px solid #eaeaea;">
+                        <td style="padding: 15px; color: #888;">@sr</td>
+                        <td style="padding: 15px; font-weight: 500;">@item.DepartmentCode</td>
+                        <td style="padding: 15px; color: #111;">@item.DepartmentName</td>
+                        <td style="padding: 15px; color: #666; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@item.Description</td>
+                        <td style="padding: 15px;">
+                            @if (item.Status)
+                            {
+                                <span class="badge" style="background-color: #e6f4ea; color: #1e8e3e; border: 1px solid #ceead6; padding: 5px 10px; font-weight: 500; font-size: 0.75rem;">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge" style="background-color: #fce8e6; color: #d93025; border: 1px solid #fad2cf; padding: 5px 10px; font-weight: 500; font-size: 0.75rem;">Inactive</span>
+                            }
+                        </td>
+
+                        <td style="padding: 15px; color: #111;">@item.CreatedDate</td>
+                        <td style="padding: 15px; color: #111;">@item.ModifiedDate</td>
+
+                        <td style="padding: 15px;" class="text-end">
+                            @Html.ActionLink("Details", "Details", new { id = item.DepartmentId }, new { @class = "text-decoration-none", style = "color: #b39b5e; font-size: 0.85rem; font-weight: 500; margin-right: 10px;" })
+                            @Html.ActionLink("Edit", "Edit", new { id = item.DepartmentId }, new { @class = "text-decoration-none", style = "color: #111; font-size: 0.85rem; font-weight: 500;" })
+                        </td>
+                    </tr>
+                    sr++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center" style="padding: 40px 20px; color: #888;">
+                        <div style="font-size: 1.1rem; margin-bottom: 10px;">No Departments Found.</div>
+                        <p style="font-size: 0.9rem; margin-bottom: 0;">Click 'Add Department' to establish your organizational structure.</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

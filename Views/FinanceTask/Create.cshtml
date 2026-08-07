@@ -1,0 +1,59 @@
+@model EMS.Models.FinanceTask
+@{
+    ViewBag.Title = "Assign Finance Task";
+    Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mt-3 border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Assign Finance Task</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Task Title <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.Title, new { @class = "form-control", required = "required", placeholder="e.g. Audit August Expenses" })
+                        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description</label>
+                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "3", placeholder="Provide detailed instructions..." })
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Finance Role <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(m => m.FinanceRole, new SelectList(ViewBag.FinanceRoles), "--- Select Role ---", new { @class = "form-select", required = "required" })
+                            @Html.ValidationMessageFor(m => m.FinanceRole, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Assign To Employee <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(m => m.AssignedToEmployeeId, new SelectList(ViewBag.EmployeeList, "EmployeeId", "FirstName"), "--- Select Employee ---", new { @class = "form-select", required = "required" })
+                            @Html.ValidationMessageFor(m => m.AssignedToEmployeeId, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Due Date <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.DueDate, new { @class = "form-control", type = "date", required = "required" })
+                        @Html.ValidationMessageFor(m => m.DueDate, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="text-end">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save"></i> Assign Task</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

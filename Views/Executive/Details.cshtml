@@ -1,0 +1,49 @@
+﻿@model EMS.Models.Executive
+
+<h2>Executive Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Executive Code</th>
+        <td>@Model.ExecutiveCode</td>
+    </tr>
+
+    <tr>
+        <th>Department</th>
+        <td>@Model.DepartmentId</td>
+    </tr>
+
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+
+    <tr>
+        <th>Mobile</th>
+        <td>@Model.MobileNo</td>
+    </tr>
+
+    <tr>
+        <th>Username</th>
+        <td>@Model.Username</td>
+    </tr>
+
+    <tr>
+        <th>Executive Type</th>
+        <td>@Model.ExecutiveType</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>@Model.Status</td>
+    </tr>
+
+</table>
+
+@Html.ActionLink("Back", "Index", null, new { @class = "btn btn-primary" })

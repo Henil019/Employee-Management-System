@@ -1,0 +1,10 @@
+@{
+    if (Session["ExecutiveId"] != null)
+    {
+        Layout = "~/Views/Shared/_ExecutiveLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+}
